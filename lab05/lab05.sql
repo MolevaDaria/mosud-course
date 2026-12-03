@@ -1,13 +1,13 @@
--- ============================================================
+
 -- Практическая работа №5. Кванторы, EXISTS и реляционное деление
 -- Вариант 6: S = {PA, AM, RO}
--- ============================================================
+
 
 SET search_path TO olist, public;
 
--- ============================================================
+
 -- 2. Реализация через двойной NOT EXISTS
--- ============================================================
+
 WITH target_states AS (
     SELECT 'PA' AS state UNION ALL SELECT 'AM' UNION ALL SELECT 'RO'
 )
@@ -30,9 +30,9 @@ WHERE p.product_category_name IS NOT NULL
 ORDER BY p.product_category_name
 LIMIT 10;
 
--- ============================================================
+
 -- 3. Реализация через GROUP BY / HAVING COUNT(DISTINCT)
--- ============================================================
+
 WITH target_states AS (
     SELECT 'PA' AS state UNION ALL SELECT 'AM' UNION ALL SELECT 'RO'
 )
@@ -49,10 +49,7 @@ HAVING count(DISTINCT c.customer_state) = (SELECT count(*) FROM target_states)
 ORDER BY p.product_category_name
 LIMIT 10;
 
--- ============================================================
 -- 4. Реализация через EXCEPT
--- (Исправлено: оба SELECT возвращают ровно один столбец с одинаковым именем)
--- ============================================================
 WITH target_states AS (
     SELECT 'PA' AS state UNION ALL SELECT 'AM' UNION ALL SELECT 'RO'
 ),
@@ -90,9 +87,7 @@ SELECT '4. EXCEPT' AS method, product_category_name FROM (
 ORDER BY product_category_name
 LIMIT 10;
 
--- ============================================================
 -- 5. Проверка эквивалентности (NOT EXISTS vs HAVING)
--- ============================================================
 WITH target_states AS (
     SELECT 'PA' AS state UNION ALL SELECT 'AM' UNION ALL SELECT 'RO'
 ),
@@ -139,9 +134,7 @@ FROM (
     SELECT product_category_name FROM res_not_exists
 ) t2;
 
--- ============================================================
 -- 6. Диагностическая таблица для одной категории
--- ============================================================
 WITH target_states AS (
     SELECT 'PA' AS state UNION ALL SELECT 'AM' UNION ALL SELECT 'RO'
 ),
@@ -162,11 +155,9 @@ WHERE p.product_id IS NOT NULL
 GROUP BY oc.product_category_name, ts.state
 ORDER BY ts.state;
 
--- ============================================================
 -- 7. Проверка пустого делителя (Vacuous Truth)
 -- Мы используем CROSS JOIN с пустым CTE, чтобы PostgreSQL не оптимизировал 
 -- запрос и позволил продемонстрировать логику.
--- ============================================================
 WITH empty_states AS (
     SELECT state FROM (
         SELECT 'XX' AS state UNION ALL SELECT 'YY' UNION ALL SELECT 'ZZ'
@@ -190,9 +181,7 @@ WHERE p.product_category_name IS NOT NULL
       )
   );
 
--- ============================================================
 -- 8. Продавцы, продававшие товары в каждый из 3 штатов
--- ============================================================
 WITH target_states AS (
     SELECT 'PA' AS state UNION ALL SELECT 'AM' UNION ALL SELECT 'RO'
 )

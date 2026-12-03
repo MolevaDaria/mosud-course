@@ -53,7 +53,7 @@ FROM orders
 WHERE order_delivered_customer_date IS NOT NULL;
 
 
--- 4. IS DISTINCT FROM
+-- 4. IS DISTINCT FROM (безопасное неравенство)
 
 SELECT 
     NULL IS DISTINCT FROM NULL AS null_vs_null,       -- false
@@ -69,7 +69,7 @@ INSERT INTO temp_ids(id)
 SELECT order_id FROM orders LIMIT 1;   -- существующий
 INSERT INTO temp_ids(id) VALUES (NULL); -- NULL
 
--- NOT IN: вернет 0 строк из-за NULL в подзапросе!
+-- NOT IN: вернет 0 строк из-за NULL в подзапросе
 SELECT count(*) AS not_in_result
 FROM orders
 WHERE order_id NOT IN (SELECT id FROM temp_ids);
